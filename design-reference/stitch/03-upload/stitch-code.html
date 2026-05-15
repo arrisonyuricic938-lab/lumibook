@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Photos - 慢慢成册</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-variant": "#e4e2de",
+                "primary": "#73584f",
+                "surface-container-lowest": "#ffffff",
+                "on-surface-variant": "#4f4441",
+                "on-secondary": "#ffffff",
+                "secondary": "#645d54",
+                "surface-dim": "#dbdad6",
+                "secondary-container": "#e9ded2",
+                "tertiary": "#60603e",
+                "surface-bright": "#fbf9f5",
+                "on-tertiary": "#ffffff",
+                "on-primary-fixed": "#2a1710",
+                "surface": "#fbf9f5",
+                "on-surface": "#1b1c1a",
+                "outline": "#817470",
+                "on-secondary-fixed": "#201b13",
+                "on-secondary-container": "#696258",
+                "surface-tint": "#73584f",
+                "on-tertiary-fixed-variant": "#484828",
+                "primary-fixed": "#ffdbcf",
+                "on-background": "#1b1c1a",
+                "tertiary-fixed-dim": "#cac99f",
+                "on-primary-fixed-variant": "#5a4139",
+                "on-error": "#ffffff",
+                "surface-container-low": "#f5f3ef",
+                "on-tertiary-fixed": "#1d1d03",
+                "inverse-on-surface": "#f2f0ed",
+                "tertiary-fixed": "#e6e5b9",
+                "on-primary-container": "#5d443b",
+                "error": "#ba1a1a",
+                "inverse-primary": "#e2bfb4",
+                "inverse-surface": "#30312e",
+                "secondary-fixed-dim": "#cfc5b9",
+                "primary-container": "#d4b2a7",
+                "on-tertiary-container": "#4c4c2b",
+                "primary-fixed-dim": "#e2bfb4",
+                "on-error-container": "#93000a",
+                "surface-container-high": "#eae8e4",
+                "secondary-fixed": "#ece1d5",
+                "background": "#fbf9f5",
+                "surface-container-highest": "#e4e2de",
+                "surface-container": "#efeeea",
+                "outline-variant": "#d3c3be",
+                "tertiary-container": "#bdbc93",
+                "error-container": "#ffdad6",
+                "on-secondary-fixed-variant": "#4c463d",
+                "on-primary": "#ffffff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "unit": "8px",
+                "margin-page": "40px",
+                "stack-md": "24px",
+                "gutter": "24px",
+                "container-max": "1200px",
+                "stack-sm": "12px",
+                "stack-lg": "48px"
+        },
+        "fontFamily": {
+                "headline-md": [
+                        "Libre Caslon Text"
+                ],
+                "headline-lg": [
+                        "Libre Caslon Text"
+                ],
+                "body-lg": [
+                        "Plus Jakarta Sans"
+                ],
+                "display": [
+                        "Libre Caslon Text"
+                ],
+                "body-md": [
+                        "Plus Jakarta Sans"
+                ],
+                "label-sm": [
+                        "Plus Jakarta Sans"
+                ]
+        },
+        "fontSize": {
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "1.4",
+                                "fontWeight": "400"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "1.3",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "display": [
+                        "48px",
+                        {
+                                "lineHeight": "1.2",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "1.6",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "1.4",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body {
+            /* Film grain overlay */
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+            background-color: theme('colors.background');
+        }
+        
+        .ambient-shadow {
+            box-shadow: 0 4px 20px rgba(168, 159, 148, 0.04);
+        }
+    </style>
+</head>
+<body class="text-on-background min-h-screen flex flex-col font-body-md text-body-md antialiased">
+<!-- TopNavBar (Suppressed due to linear/transactional flow rule) -->
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col px-margin-page py-stack-lg max-w-container-max mx-auto w-full">
+<!-- Progress Indicator -->
+<div class="flex items-center gap-4 mb-stack-lg">
+<span class="font-label-sm text-label-sm text-on-surface-variant">step 02 of 04</span>
+<div class="h-px bg-outline-variant flex-grow max-w-[120px]"></div>
+</div>
+<!-- Header -->
+<header class="mb-stack-lg max-w-2xl">
+<h1 class="font-display text-display text-primary mb-stack-sm">上传你们想被记住的照片</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Drop your visual memories here. We suggest starting with your favorites to set the tone.</p>
+</header>
+<!-- Upload Area (Drag & Drop) -->
+<section class="border border-dashed border-outline-variant rounded-xl bg-surface-container-low p-stack-lg flex flex-col items-center justify-center text-center ambient-shadow mb-stack-lg min-h-[320px] transition-colors duration-300 hover:bg-surface-container-highest cursor-pointer">
+<span class="material-symbols-outlined text-[48px] text-primary/60 mb-stack-sm" style="font-variation-settings: 'FILL' 0;">cloud_upload</span>
+<h3 class="font-headline-md text-headline-md text-primary mb-unit">Drag &amp; drop your photos here</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">or click to browse your files. High-resolution JPG or PNG preferred.</p>
+<button class="border border-outline text-primary px-6 py-3 rounded-full font-label-sm text-label-sm hover:bg-primary-container hover:text-on-primary-container hover:border-transparent transition-colors">
+                select files
+            </button>
+</section>
+<!-- Uploaded Gallery (Polaroid Style / Bento Layout) -->
+<section>
+<div class="flex justify-between items-center mb-stack-md">
+<h2 class="font-headline-md text-headline-md text-primary">Current Selection (4)</h2>
+<button class="text-secondary font-label-sm text-label-sm hover:text-primary hover:underline transition-colors">clear all</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+<!-- Film Card 1 -->
+<article class="bg-surface-container-lowest p-unit pb-stack-md rounded-lg ambient-shadow border border-outline-variant group relative">
+<button class="absolute top-3 right-3 bg-surface/80 backdrop-blur-sm rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-error-container hover:text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<div class="aspect-[4/5] bg-surface-variant mb-stack-sm overflow-hidden rounded">
+<img alt="Couple walking in a misty forest" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A soft, atmospheric photograph of a couple walking away down a misty forest path. The color palette is muted with earthy greens and warm browns, perfectly matching the tactile editorial style. The lighting is diffused and airy, evoking a sense of quiet nostalgia and slow preservation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsVQ8vXdyPdvx2dmNTh8fiU5G61UydorDAbXeh_EMt-Zj_n55zMWg-IulXmCi5Rjku7IdV9uwXBbpsbYs4mfnl6b79j5QUuWxHYaO0mTDW15E7oFnLKeV9QuPZojDTG0MNuVtf5wbLnVADBh6xCIqTFsdp5gXzhmWiCVNpA9eRrp_gXY_OU8-G2RzVXYm6STgtgu1lqXEXiD1skRotnoCygJrc6DjoZzjTfjQAtChmvYSpv3GRtt09x0oZsmc8x1ntq988pv168fY"/>
+</div>
+<div class="px-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">IMG_0942.jpg</p>
+</div>
+</article>
+<!-- Film Card 2 -->
+<article class="bg-surface-container-lowest p-unit pb-stack-md rounded-lg ambient-shadow border border-outline-variant group relative">
+<button class="absolute top-3 right-3 bg-surface/80 backdrop-blur-sm rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-error-container hover:text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<div class="aspect-[4/5] bg-surface-variant mb-stack-sm overflow-hidden rounded">
+<img alt="Vintage camera on a table" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A minimalist still life featuring an old vintage camera resting on a wooden table alongside scattered physical photographs. The scene is bathed in warm, soft natural light streaming from a nearby window. The aesthetic aligns with a magazine-inspired, tactile heirloom feel, utilizing soft pinkish-brown and creamy white tones." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdgjoCUp3fbdbI36guSRcwKLjkkKddOwp55jDo8somh2I6nZgDm8RO6G5Y3ZbiDbjWk9e6Q8tv6xj2EDrE6w89Skygkr8_BkkH_2UVinwwnIfY-wv1yxVQNm1AkPfBzeNWM5WJ4aNTmHvxA2nVaG6j_8CdgmRieM_YDdLzP1_DfIC1yXIihDujNTkZOHOb_vA8WGHr4yiM4xgWYoTCjFcJsVk-Qm0945xW_V4Op5pcORhqlniRW-66k2BTK4gzvMJx7nrzrtr9xY8"/>
+</div>
+<div class="px-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">IMG_1105.jpg</p>
+</div>
+</article>
+<!-- Film Card 3 -->
+<article class="bg-surface-container-lowest p-unit pb-stack-md rounded-lg ambient-shadow border border-outline-variant group relative">
+<button class="absolute top-3 right-3 bg-surface/80 backdrop-blur-sm rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-error-container hover:text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<div class="aspect-[4/5] bg-surface-variant mb-stack-sm overflow-hidden rounded">
+<img alt="Hands holding coffee cups" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="A close-up, intimate shot of two hands gently holding ceramic coffee cups over a rustic wooden table. The lighting is bright and airy, capturing the subtle textures of the ceramics and wood. The overall mood is warm and sentimental, fitting a minimalist, slow preservation design ethos." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfYSvn9gfhnDP5Dvn65Bqz5zmTSQeJeMpz_xwFUhOHg6NiyjTcBazo66One8DeaKHo1eTMLrunr_LNT9l03SYPa05XgW_CE7TTV3uQnqft8lISoDdk64X_030D3geLD79n3WVq6-ny6xWIZDtwyFP62g4hED29E3MVcx57eidZQiUhbwmTwk6zKOsaIfwk7uc-8WDBdA8hK_sOy_ngMZ-h9dmULDYM2WxgF68Y_wu1_qnHuXxtnTF4VySUFY7IZ2Rby9SZVLbIp1U"/>
+</div>
+<div class="px-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">IMG_2041.jpg</p>
+</div>
+</article>
+<!-- Film Card 4 -->
+<article class="bg-surface-container-lowest p-unit pb-stack-md rounded-lg ambient-shadow border border-outline-variant group relative">
+<button class="absolute top-3 right-3 bg-surface/80 backdrop-blur-sm rounded-full p-1 opacity-0 group-hover:opacity-100 transition-opacity z-10 hover:bg-error-container hover:text-on-error-container">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+<div class="aspect-[4/5] bg-surface-variant mb-stack-sm overflow-hidden rounded flex items-center justify-center">
+<div class="text-center p-4">
+<div class="w-8 h-8 border-2 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+<p class="font-label-sm text-label-sm text-primary">uploading...</p>
+</div>
+</div>
+<div class="px-2">
+<p class="font-label-sm text-label-sm text-on-surface-variant">IMG_2045.jpg</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Bottom Actions -->
+<div class="mt-stack-lg flex justify-between items-center border-t border-outline-variant pt-stack-md">
+<button class="text-on-surface-variant font-label-sm text-label-sm hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                previous step
+            </button>
+<button class="bg-primary-container text-on-primary-container px-8 py-3 rounded-full font-label-sm text-label-sm hover:bg-primary/90 hover:text-on-primary transition-colors border border-transparent">
+                continue to layout
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant flex flex-col md:flex-row justify-between items-center px-margin-page py-stack-lg w-full max-w-container-max mx-auto mt-auto">
+<div class="font-headline-md text-headline-md text-primary mb-4 md:mb-0">LumiBook</div>
+<p class="font-body-md text-body-md text-secondary text-center md:text-left mb-4 md:mb-0">) 2024 LumiBook. All memories preserved.</p>
+<nav class="flex gap-6">
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline" href="#">Privacy Policy</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline" href="#">Terms of Service</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline" href="#">Help Center</a>
+<a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary underline" href="#">Contact Us</a>
+</nav>
+</footer>
+</body></html>
